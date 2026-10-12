@@ -1,9 +1,9 @@
 {
   "addresses": {
-    "ParticipantRegistry": "0x5ecaB2CE7c1088Ee3897254E1A683C2392B00418",
-    "DemoUSD": "0x50dC0089C48A2C549516C2cb87D9D79c5a11eD4D",
-    "CorridorBook": "0xFEDE0381bf423e458Db4AC6cD437B2BD80C57bde",
-    "RemittanceEscrow": "0xB5e20DB02d61FbcB18B5Da23A987c67BBf472CcC"
+    "ParticipantRegistry": "0xf0b221f4Cb2b005337453e32e0C01Af91E5F8535",
+    "DemoUSD": "0x6388954C5f1378dff501a2F7BB5F5505A28D2A32",
+    "CorridorBook": "0xBA5cDfB49b9701e02E084Cb2c31a5cEF3845b6dd",
+    "RemittanceEscrow": "0x9212e8f2bc3fdCdaE1A7CA561b0778B8b46B63e7"
   },
   "abi": {
     "ParticipantRegistry": [
@@ -1013,25 +1013,25 @@
     ]
   },
   "deploymentGas": {
-    "ParticipantRegistry": "378865",
-    "DemoUSD": "482754",
-    "CorridorBook": "304528",
-    "RemittanceEscrow": "1488579"
+    "ParticipantRegistry": "2440081",
+    "DemoUSD": "3269784",
+    "CorridorBook": "1995488",
+    "RemittanceEscrow": "10425209"
   },
   "deploymentTransactions": {
-    "ParticipantRegistry": "0x352d3b42d25cb5e5ba73a789d8714757f464c1c561086150d578b69e5eb567f8",
-    "DemoUSD": "0x973e73e1a91a7d784229eddbad6cb0c540cb00f148d82fe63de42441e5fb5ffc",
-    "CorridorBook": "0xcecbd0a9006b6ec068aa8405db126d4cd4729c6c18df5eac890688c3bf642d40",
-    "RemittanceEscrow": "0x00fa39e8ea19a69d83c66d96ce9ee2a5198e7789e01d192f9768bc4ec604496f"
+    "ParticipantRegistry": "0x6143835f7bd0701037a0592af21a63591b7ba091cfdadf0b746a23ae2ef39521",
+    "DemoUSD": "0xcc7655e8ecbc6d1e9a1d22294b0fb407e9373082379cfd6ff2b97bfd516e85ee",
+    "CorridorBook": "0x13fcc7c6be3fd12916da000f9c7d58fab94c73a457275a6695ea802fc018802d",
+    "RemittanceEscrow": "0xcdbdb4b38f6687286ab7d9e1acf52130ebd24db089520ed3b56e16c3b2995837"
   },
   "corridorTransactions": {
-    "SG-PH": "0x7df83ea2040b3325f16366ec7d040c92b9f44d4f4725ae5b1b7bb102a4dc605c",
-    "SG-IN": "0x3e919d11d5b040893f63d1ba64ebfb79df024c91718cfcd11e610d78545fae48",
-    "SG-BD": "0xf9233c45b1e22be696d16d3a8d9448426e721b3493641028bff518af021a12ea"
+    "SG-PH": "0x5f59a9a7199c98280819cf4337485d84bc3544104347885c0ce1df3db9d640a4",
+    "SG-IN": "0x099a91eb07613e3ea3ee67ee39661f804f5b10690bd047d9bab1f877add98335",
+    "SG-BD": "0x8d7469cbe1e1f9f49dbb68ed4d1225ba7ea3357dc3d24a5537e0c7fa1a40eea9"
   },
   "chainId": 11155111,
   "complete": true,
   "admin": "0x0973c0Fd58D6bCD0CB0750aA9FCD80e153d5b090",
-  "startBlock": 11847521,
-  "createdAt": "2026-10-05T07:53:59.088Z"
+  "startBlock": 11896528,
+  "createdAt": "2026-10-12T04:34:59.941Z"
 }
