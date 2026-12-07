@@ -1,5 +1,4 @@
-# LuminaRemit (SC6106) free coursework deployment.
-# Existing Render service & database names remain linked to srv-db1kcu7avr4c73cbttq0.
+# Free coursework deployment. Confirm plans in Render before creating resources.
 services:
   - type: web
     name: bridge-remit
