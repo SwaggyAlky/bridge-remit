@@ -1,1 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Deploy Sepolia Contracts · BridgeRemit</title><link rel="stylesheet" href="/style.css"><script src="/vendor/ethers.js" defer></script><script src="/deploy-browser.js" defer></script></head><body><div class="page prose"><a href="/">← Back to Dashboard</a><div class="heading"><div><h1>Deploy Testnet Contracts with Your Wallet</h1><p>Use a browser with MetaMask installed. Your private key stays in your wallet.</p></div></div><article class="panel"><h2>Before You Deploy</h2><p>Use a dedicated test wallet funded with Sepolia test ETH. This flow supports chain ID 11155111 only. Sign four contract deployments and three corridor configurations: seven on-chain transactions in total. The connected wallet becomes the sole administrator.</p><p>When finished, download deployment.sepolia.json. It contains only public contract addresses, transaction hashes and ABIs. Upload it to the repository root to trigger a Render redeployment. The file contains no private keys. The backend RPC_URL must connect to Sepolia.</p><p>If deployment stops, successful contracts remain on the test chain. You can download the current progress; a complete configuration requires four addresses and three corridors. Restarting deploys a new set of contracts. Record successful transactions first to avoid unnecessary test gas costs.</p><button class="button primary" id="deploy-contracts">Connect Wallet & Deploy Step by Step</button><a id="download" class="hidden" download="deployment.sepolia.json">Download Public Deployment Configuration</a><pre id="deploy-progress" role="status" aria-live="polite">Not started. Never enter or share your seed phrase or private key.</pre></article></div></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Deploy Sepolia Contracts · LuminaRemit</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/ethers.js" defer></script>
+  <script src="/deploy-browser.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7"></path>
+              <path d="M8 7h9v9"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <b>LuminaRemit</b>
+            <small>SC6106 · Sepolia Deployer</small>
+          </span>
+        </a>
+        <div class="header-actions">
+          <a class="button light back-link" href="/">← Back to Dashboard</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="page prose">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">WALLET-SIGNED CONTRACT DEPLOYMENT</span>
+            <h1>Deploy Testnet Contracts with Your Wallet</h1>
+            <p>Use a browser with MetaMask installed. Your private key stays in your wallet.</p>
+          </div>
+          <span class="date-tag">Sepolia · Chain ID 11155111</span>
+        </div>
+
+        <article class="panel">
+          <h2>Before You Deploy</h2>
+          <p>Use a dedicated test wallet funded with Sepolia test ETH. This flow supports chain ID 11155111 only. Sign four contract deployments and three corridor configurations: seven on-chain transactions in total. The connected wallet becomes the sole administrator.</p>
+          <p>When finished, download deployment.sepolia.json. It contains only public contract addresses, transaction hashes and ABIs. Upload it to the repository root to trigger a Render redeployment. The file contains no private keys. The backend RPC_URL must connect to Sepolia.</p>
+          <p>If deployment stops, successful contracts remain on the test chain. You can download the current progress; a complete configuration requires four addresses and three corridors. Restarting deploys a new set of contracts. Record successful transactions first to avoid unnecessary test gas costs.</p>
+          <div class="button-row">
+            <button class="button primary" id="deploy-contracts" type="button">Connect Wallet &amp; Deploy Step by Step</button>
+            <a id="download" class="button light hidden" download="deployment.sepolia.json">Download Public Deployment Configuration</a>
+          </div>
+          <pre id="deploy-progress" role="status" aria-live="polite">Not started. Never enter or share your seed phrase or private key.</pre>
+        </article>
+      </div>
+
+      <footer>
+        <span>LuminaRemit / Built for people across borders</span>
+        <span>SC6106 · Wallet signatures · Contract escrow · Public receipts</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

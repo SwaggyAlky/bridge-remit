@@ -48,7 +48,7 @@ const server=http.createServer(async(req,res)=>{
       if(p==='/api/config'&&req.method==='GET')return json(200,{deployment,ready:!!provider,mode:'testnet',routes:[{id:'SG-PH',currency:'PHP',rate:56.5},{id:'SG-IN',currency:'INR',rate:83.5},{id:'SG-BD',currency:'BDT',rate:120}],notice:'Test assets only. Indicative FX, simulated KYC and off-ramp. Not real money transfer.'});
       if(p==='/api/auth/challenge'&&req.method==='POST'){
         limit(req,'challenge',10);ensureChain();const a=address((await body(req)).address);const nonce=randomBytes(20).toString('hex');const expires=Date.now()+300000;
-        const message=`BridgeRemit wallet sign-in\nOrigin: ${origin}\nWallet: ${a}\nChain ID: ${deployment.chainId}\nNonce: ${nonce}\nExpires: ${new Date(expires).toISOString()}\nThis signature signs you in. It does not transfer funds.`;
+        const message=`LuminaRemit wallet sign-in\nOrigin: ${origin}\nWallet: ${a}\nChain ID: ${deployment.chainId}\nNonce: ${nonce}\nExpires: ${new Date(expires).toISOString()}\nThis signature signs you in. It does not transfer funds.`;
         await db.query('INSERT INTO challenges(address,nonce,message,expires) VALUES($1,$2,$3,$4) ON CONFLICT(address) DO UPDATE SET nonce=excluded.nonce,message=excluded.message,expires=excluded.expires',[a,nonce,message,expires]);
         return json(200,{message});
       }
@@ -86,6 +86,6 @@ const server=http.createServer(async(req,res)=>{
     const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json'};res.writeHead(200,{'Content-Type':types[path.extname(target)]||'application/octet-stream'});fs.createReadStream(target).pipe(res);
   }catch(e){const code=e.status||503;if(code===503)console.error('Request failed:',e.shortMessage||e.message);json(code,{error:e.status?e.message:'Service unavailable. Check chain connection and retry.'});}
 });
-server.listen(port,'0.0.0.0',()=>console.log(`BridgeRemit listening on ${port}; ${provider?'chain connected':'deployment setup required'}`));
+server.listen(port,'0.0.0.0',()=>console.log(`LuminaRemit listening on ${port}; ${provider?'chain connected':'deployment setup required'}`));
 let cleaning=false;const cleanup=setInterval(async()=>{if(cleaning)return;cleaning=true;try{await db.query('DELETE FROM challenges WHERE expires<$1',[Date.now()]);await db.query('DELETE FROM sessions WHERE expires<$1',[Date.now()]);}catch(e){console.error('Session cleanup failed');}finally{cleaning=false;}},60000);cleanup.unref();
 export {server,db};

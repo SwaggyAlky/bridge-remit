@@ -1,11 +1,11 @@
-# BridgeRemit — Flask + Solidity Remittance DApp
+# LuminaRemit — SC6106 Flask + Solidity Remittance DApp
 
 Current backend: Python Flask / Web3.py, served by Gunicorn on Render. The English frontend, four Sepolia contracts and PostgreSQL database are retained.
 
 - Website: https://bridge-remit.onrender.com/
 - Setup, migration and submission files: [docs/FLASK_MIGRATION.md](docs/FLASK_MIGRATION.md)
 - Python entry points: app.py and wsgi.py; dependencies: requirements.txt.
-- Contract source: contracts/BridgeRemit.sol; standalone ABIs: abi/*.json.
+- Contract source: contracts/LuminaRemit.sol; standalone ABIs: abi/*.json.
 - Node.js is used only for contract compilation and local-chain test tooling. server/ and tests/api.test.mjs are historical references, not the deployed backend.
 
 ## Run

@@ -213,7 +213,7 @@ def create_app(settings=None):
         who = address(body().get('address'))
         nonce, expiry = secrets.token_hex(20), now()+300000
         iso = datetime.fromtimestamp(expiry/1000, timezone.utc).isoformat(timespec='milliseconds').replace('+00:00', 'Z')
-        message = f'BridgeRemit wallet sign-in\nOrigin: {origin}\nWallet: {who}\nChain ID: {deployment["chainId"]}\nNonce: {nonce}\nExpires: {iso}\nThis signature signs you in. It does not transfer funds.'
+        message = f'LuminaRemit wallet sign-in\nOrigin: {origin}\nWallet: {who}\nChain ID: {deployment["chainId"]}\nNonce: {nonce}\nExpires: {iso}\nThis signature signs you in. It does not transfer funds.'
         db.query('INSERT INTO challenges(address,nonce,message,expires) VALUES(?,?,?,?) ON CONFLICT(address) DO UPDATE SET nonce=excluded.nonce,message=excluded.message,expires=excluded.expires', (who,nonce,message,expiry))
         return jsonify(message=message)
 

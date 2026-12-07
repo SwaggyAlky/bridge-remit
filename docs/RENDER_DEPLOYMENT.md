@@ -8,13 +8,13 @@
 
 ## 1 准备代码仓库
 
-将 BridgeRemit 文件夹内容作为 GitHub 仓库根目录。必须包含 package.json、pnpm-lock.yaml、pnpm-workspace.yaml、render.yaml、contracts、scripts、server、public、tests。不要提交 node_modules、data、deployment.local.json、.env、日志和私钥。GitHub 的提交记录与个人贡献必须反映真实工作，不可用自动生成文件伪造历史。
+将 LuminaRemit 文件夹内容作为 GitHub 仓库根目录。必须包含 package.json、pnpm-lock.yaml、pnpm-workspace.yaml、render.yaml、contracts、scripts、server、public、tests。不要提交 node_modules、data、deployment.local.json、.env、日志和私钥。GitHub 的提交记录与个人贡献必须反映真实工作，不可用自动生成文件伪造历史。
 
 ## 2 部署测试网合约
 
 准备单独的测试钱包及 Sepolia ETH。按 README 设置本地 RPC_URL 与 DEPLOYER_PRIVATE_KEY，运行 `pnpm build` 和 `pnpm deploy:sepolia`。该脚本先验证 Sepolia，部署 Registry → DemoUSD → CorridorBook → Escrow，配置三个通道。管理员是部署钱包。生成的 deployment.sepolia.json 只有公共元数据，应提交仓库。
 
-人工替代：在 Remix 用 contracts/BridgeRemit.sol、Solidity 0.8.30、optimizer 200、viaIR、Shanghai 配置编译。先部署 ParticipantRegistry，再部署 DemoUSD(registry)、CorridorBook(registry)、RemittanceEscrow(registry,token,book)。随后 setCorridor 配置 ethers.id('SG-PH') 等通道。地址和 ABI 需写成 scripts/deploy.mjs 的输出格式。没有记录交易 hash 的配置只能证明地址配置，最终须在区块浏览器验证部署交易。
+人工替代：在 Remix 用 contracts/LuminaRemit.sol、Solidity 0.8.30、optimizer 200、viaIR、Shanghai 配置编译。先部署 ParticipantRegistry，再部署 DemoUSD(registry)、CorridorBook(registry)、RemittanceEscrow(registry,token,book)。随后 setCorridor 配置 ethers.id('SG-PH') 等通道。地址和 ABI 需写成 scripts/deploy.mjs 的输出格式。没有记录交易 hash 的配置只能证明地址配置，最终须在区块浏览器验证部署交易。
 
 ## 3 创建 Render Blueprint
 

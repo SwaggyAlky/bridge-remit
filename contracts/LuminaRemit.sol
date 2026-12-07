@@ -23,7 +23,7 @@ contract ParticipantRegistry {
 
 // Test asset only. No backing, redemption, or real USDC integration is claimed.
 contract DemoUSD {
-    string public constant name = "BridgeRemit Test Dollar";
+    string public constant name = "LuminaRemit Test Dollar";
     string public constant symbol = "dUSD";
     uint8 public constant decimals = 6;
     uint256 public totalSupply;

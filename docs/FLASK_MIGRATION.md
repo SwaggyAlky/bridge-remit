@@ -23,7 +23,7 @@
 
 ## 提交文件
 
-- contracts/BridgeRemit.sol：四个 Solidity 合约。
+- contracts/LuminaRemit.sol：四个 Solidity 合约。
 - abi/*.json：四份独立 ABI。
 - app.py、wsgi.py、requirements.txt：Python Flask 后台与依赖。
 - public/index.html、deploy.html、style.css、app.js、deploy-browser.js：英文网页。

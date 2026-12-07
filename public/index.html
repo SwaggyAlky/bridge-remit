@@ -1,19 +1,401 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BridgeRemit · Cross-border Remittance Dashboard</title><link rel="stylesheet" href="/style.css"><script src="/vendor/ethers.js" defer></script><script src="/app.js" defer></script></head>
-<body><div class="layout">
-<aside class="sidebar"><a class="brand" href="/"><span class="brand-mark">↗</span> BridgeRemit</a><span class="side-caption">Every transfer, clearly tracked</span><nav><button class="nav active" data-page="overview">◫ <span>Remittance Dashboard</span></button><button class="nav" data-page="history">⇄ <span>Transactions & Receipts</span></button><button class="nav" data-page="batch">▤ <span>Business Batch Payments</span></button><button class="nav" data-page="operations">⚙ <span>Administration & Audit</span></button><button class="nav" data-page="guide">? <span>User Guide</span></button></nav><div class="side-bottom"><span class="dot"></span> SC6113 · Course Project<br><small>Test assets · Transparent escrow</small></div></aside>
-<main><header><div class="breadcrumb">Workspace <span>/</span> <b id="page-title">Remittance Dashboard</b></div><div class="header-actions"><span class="network" id="network">Testnet · Setup pending</span><button class="button dark" id="connect">Connect Wallet</button><button class="button light hidden" id="logout">Sign Out</button></div></header>
-<div class="notice"><span>ⓘ</span> Course prototype: dUSD has no monetary value. Exchange rates, identity reviews and bank payouts are simulated.<a href="/deploy.html">Deploy Test Contracts</a><button id="preview">View Demo</button></div>
-<div id="status" class="status hidden" role="status" aria-live="polite"></div>
-<section id="overview" class="page"><div class="heading"><div><span class="eyebrow">YOUR MONEY, CLEARLY TRACKED</span><h1>Across borders. Closer together.</h1><p>Send to family. Pay your partners. Track fees, status and receipts in one place.</p></div><span class="date-tag">Wallet signatures · On-chain escrow</span></div>
-<div class="stats"><article><span>My Test Balance</span><strong id="balance">— <small>dUSD</small></strong><div>Test assets; no fiat redemption</div></article><article><span>Loaded Transfer Volume</span><strong id="volume">—</strong><div>Amounts sent in loaded records</div></article><article><span>Pending Transfers</span><strong id="pending">—</strong><div>Awaiting claim or dispute resolution</div></article><article><span>Identity & Permissions</span><strong id="role-label">Guest</strong><div id="approval">Connect your wallet to view approval status</div></article></div>
-<div class="workspace-grid"><article class="panel send-panel"><div class="panel-heading"><h2>Send a Transfer</h2><span class="pill">Individuals / SMEs</span></div><form id="send-form"><label>Transfer Corridor<select id="route"><option value="SG-PH">Singapore → Philippines · PHP</option><option value="SG-IN">Singapore → India · INR</option><option value="SG-BD">Singapore → Bangladesh · BDT</option></select></label><div class="amount-box"><label>Transfer Amount <span>Test Dollars</span><div class="amount-input"><input id="amount" type="number" min="1" max="100000" step="0.000001" value="200" required><b>dUSD</b></div></label></div><label>Recipient Wallet<input id="recipient" placeholder="0x… Approved recipient address" autocomplete="off" required></label><div class="form-row"><label>Payment Purpose<input id="memo" maxlength="200" placeholder="e.g. Family expenses / Supplier payment"></label><label>Claim Window<select id="deadline"><option value="86400">24 hours</option><option value="604800">7 days</option><option value="2592000">30 days</option></select></label></div><button class="button primary wide" type="submit">Review Fees & Send <span>↗</span></button><small class="helper">Register, get approved, request test tokens and approve the escrow contract first. Payment purposes stay in the database; only a random reference hash is stored on-chain.</small></form></article>
-<article class="panel quote-panel"><span class="eyebrow">NO HIDDEN LINE ITEMS</span><h2>Know the estimate before you send.</h2><div class="receive"><span>Indicative Destination Amount</span><strong id="quote-destination">11,243.50</strong><b id="quote-currency">PHP</b></div><div class="quote-lines"><div><span>Demo Exchange Rate</span><b id="quote-rate">1 dUSD ≈ 56.50 PHP</b></div><div><span>Platform Fee</span><b id="quote-fee">1.00 dUSD · 0.50%</b></div><div><span>On-chain Claim Amount</span><b id="quote-net">199.00 dUSD</b></div><div><span>Network Fee</span><b>Estimated before signing · Paid in ETH</b></div></div><div class="quote-note">Fiat amounts are indicative. Recipients claim dUSD. This project has no bank, cross-chain bridge or fiat conversion integration.</div><div class="journey"><span class="step-icon">1</span><div><b>Sign & Deposit into Escrow</b><small>Funds enter the contract, awaiting a claim</small></div><span class="step-icon">2</span><div><b>Recipient Claims the Transfer</b><small>Receipt and fee settlement happen in one transaction</small></div><span class="step-icon">3</span><div><b>Check the On-chain Receipt</b><small>Verify the transaction and track its status</small></div></div></article></div>
-<article class="panel recent"><div class="panel-heading"><h2>Recent Transfers</h2><button class="text-button" data-page="history">All Transactions →</button></div><div id="recent-table"></div></article><article class="panel recent"><div class="panel-heading"><h2>Transfer Volume by Corridor</h2><span class="pill">Loaded records · dUSD</span></div><div id="corridor-chart" aria-label="Transfer amounts by corridor"></div></article></section>
-<section id="history" class="page hidden"><div class="heading"><div><span class="eyebrow">EVERY TRANSFER HAS A TRAIL</span><h1>Transactions & Receipts</h1><p>Verify escrow status, claim a transfer, cancel a payment or raise a dispute.</p></div><button class="button light" id="refresh">Refresh On-chain Status</button></div><article class="panel"><div id="history-table"></div><button class="button light hidden" id="more">Load Earlier Records</button></article><article class="panel recent"><h2>Saved Payment Drafts</h2><p>If signing is cancelled, you can retry the same draft. Its reference hash prevents duplicate payments.</p><div id="drafts"></div></article><article class="panel recent"><h2>Events in This Session</h2><p>Contract events from transaction receipts. After refreshing, verify using on-chain state and audit receipts.</p><pre id="events">Connect a wallet to view transaction events.</pre></article></section>
-<section id="batch" class="page hidden"><div class="heading"><div><span class="eyebrow">ONE BATCH, ONE ATOMIC TRANSACTION</span><h1>Business Batch Payments</h1><p>For overseas payroll or supplier payments. Up to 20 transfers per batch; any failure reverts the entire batch.</p></div><span class="pill">Customer Role</span></div><article class="panel"><form id="batch-form"><label>Payment Corridor<select id="batch-route"><option value="SG-PH">SG → PH</option><option value="SG-IN">SG → IN</option><option value="SG-BD">SG → BD</option></select></label><label>One line per payment: recipient address,test-dollar amount,memo<textarea id="batch-data" rows="7" placeholder="0xRecipientAddress,200,Salary&#10;0xRecipientAddress,500,Supplier payment" required></textarea></label><p id="batch-summary">Addresses, amounts and total allowance will be checked. Memos are not stored on-chain.</p><button class="button primary" type="submit">Review & Submit Batch</button></form></article></section>
-<section id="operations" class="page hidden"><div class="heading"><div><span class="eyebrow">CONTROL & ACCOUNTABILITY</span><h1>Administration & Audit</h1><p>Permissions come from the contracts. Customers, auditors, settlement agents and administrators use separate wallets.</p></div></div><div class="operations-grid"><article class="panel"><h2>Customer Setup</h2><p>Register a new wallet, then ask the administrator to approve its simulated review.</p><div class="action-list"><button class="button light" data-action="register">① Register as Customer</button><button class="button light" data-action="faucet">② Request 10,000 dUSD</button><label>Allowance (dUSD)<input id="approve-amount" type="number" value="1000" min="0" max="100000" step="0.000001"></label><button class="button primary" data-action="approve">③ Approve Escrow Contract</button><button class="button light" data-action="revoke">Revoke Token Allowance</button></div></article><article class="panel" id="admin-panel"><h2>Participant Management</h2><p>Administrator only. Identity reviews are simulated; identity documents are not collected.</p><label>Participant Wallet<input id="admin-wallet" placeholder="0x…"></label><label>Role<select id="admin-role"><option value="1">Customer</option><option value="2">Auditor</option><option value="3">Settlement Agent</option></select></label><div class="button-row"><button class="button light" data-action="setRole">Set Role</button><button class="button primary" data-action="approveUser">Approve Participant</button><button class="button light" data-action="rejectUser">Revoke Approval</button></div></article><article class="panel"><h2>Corridors & Fees</h2><label>Corridor<select id="admin-route"><option>SG-PH</option><option>SG-IN</option><option>SG-BD</option></select></label><div class="form-row"><label>Indicative Exchange Rate<input id="admin-rate" value="56.5" type="number" min="0.000001" step="0.000001"></label><label>Fee Rate (basis points)<input id="admin-bps" value="50" type="number" min="0" max="500"></label></div><div class="button-row"><button class="button light" data-action="corridor">Update & Enable</button><button class="button light" data-action="disableCorridor">Disable Corridor</button><button class="button light" data-action="pause">Pause New Transfers</button><button class="button light" data-action="unpause">Resume New Transfers</button><button class="button primary" data-action="fees">Withdraw Earned Fees</button></div><small>Pausing affects new transfers only. Customers can still claim, cancel or request an expired refund.</small></article><article class="panel"><h2>Settlement Agent Attestation</h2><p>After a claim, an agent can record a simulated payout reference hash. This does not prove a bank payout occurred.</p><label>Transfer ID<input id="attest-id" type="number" min="1" value="1"></label><label>Simulated Reference ID<input id="attest-note" maxlength="200" placeholder="e.g. SIMULATED-PAYOUT-001"></label><button class="button primary" data-action="attest">Record Reference Hash</button></article></div><article class="panel recent"><div class="panel-heading"><h2>Audit Log</h2><button class="button light" id="load-audit">Load Audit Log</button></div><p>Administrators and auditors can read backend-verified transaction receipts. Signed transactions can also be verified independently in a block explorer.</p><div id="audit-table"></div></article></section>
-<section id="guide" class="page hidden"><div class="heading"><div><span class="eyebrow">START HERE</span><h1>Start with a Test Wallet</h1><p>Five steps to a verifiable transfer demo.</p></div></div><article class="panel prose"><ol><li>Install MetaMask and switch to the configured network. Use a test wallet with test ETH for network fees.</li><li>Connect your wallet and sign the login message. On first use, select Register as Customer and obtain administrator approval.</li><li>Request test dUSD and approve the escrow contract for your planned payment amount.</li><li>Enter an approved recipient address, review platform and network fees, and sign to create the transfer. The recipient signs in with their wallet to claim it.</li><li>View status in Transactions &amp; Receipts. Explore cancellation, disputes, administrator decisions and agent attestations.</li></ol><h2>Fees & Trust Assumptions</h2><p>Transfers use dUSD on one test chain. Cross-border refers to payment corridors, with no cross-chain transfers. Administrators maintain indicative rates; deposits and claims use dUSD. There are no real deposits, bank payouts or automated compliance checks. Do not enter real identity information.</p><p>Only the administrator can resolve disputed funds. Senders can cancel pending transfers or obtain a refund after expiry. Claimed transfers cannot be reversed. On-chain data is public, and wallets and hashes may be linked. Payment memos stay in the database; customers can read only their own drafts.</p><h2>Demo & On-chain Setup</h2><p>View Demo displays built-in sample data without connecting a wallet or sending transactions. An on-chain demo requires deployed contracts; the network label reflects the configuration. Render serves the website and API, Postgres stores business data, and the blockchain stores fund states.</p><pre id="deployment-info">Deployment information has not loaded yet.</pre></article></section>
-<footer><span>BridgeRemit / Built for people across borders</span><span>SC6113 · Wallet signatures · Contract escrow · Public receipts</span></footer></main></div>
-<dialog id="tx-dialog"><h2>Confirm On-chain Action</h2><p id="tx-description"></p><div id="tx-estimate" class="estimate"></div><p class="helper">Confirm the actual fee in your wallet. Use test ETH and dUSD.</p><div class="button-row"><button class="button light" id="tx-cancel">Cancel</button><button class="button primary" id="tx-confirm">Continue to Wallet</button></div></dialog>
-</body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LuminaRemit · Cross-border Remittance Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/vendor/ethers.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17L17 7"></path>
+              <path d="M8 7h9v9"></path>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <b>LuminaRemit</b>
+            <small>SC6106 · Escrow DApp</small>
+          </span>
+        </a>
+
+        <nav class="topnav" aria-label="Primary Navigation">
+          <button class="nav active" data-page="overview" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            </svg>
+            <span>Remittance Dashboard</span>
+          </button>
+          <button class="nav" data-page="history" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 16l-4-4 4-4"></path>
+              <path d="M3 12h18"></path>
+              <path d="M17 8l4 4-4 4"></path>
+            </svg>
+            <span>Transactions &amp; Receipts</span>
+          </button>
+          <button class="nav" data-page="batch" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="4" rx="1"></rect>
+              <rect x="3" y="10" width="18" height="4" rx="1"></rect>
+              <rect x="3" y="16" width="18" height="4" rx="1"></rect>
+            </svg>
+            <span>Business Batch Payments</span>
+          </button>
+          <button class="nav" data-page="operations" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3l7 4v5c0 5-3.5 8-7 9-3.5-1-7-4-7-9V7l7-4z"></path>
+              <path d="M9.5 12.5l1.8 1.8 3.7-4"></path>
+            </svg>
+            <span>Administration &amp; Audit</span>
+          </button>
+          <button class="nav" data-page="guide" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M9.5 9.5a2.5 2.5 0 0 1 5 .8c0 1.7-2.5 2.2-2.5 3.7"></path>
+              <circle cx="12" cy="17.2" r=".6" fill="currentColor"></circle>
+            </svg>
+            <span>User Guide</span>
+          </button>
+        </nav>
+
+        <div class="header-actions">
+          <span class="network" id="network">Testnet · Setup pending</span>
+          <button class="button dark" id="connect" type="button">Connect Wallet</button>
+          <button class="button light hidden" id="logout" type="button">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <div class="subbar">
+        <div class="breadcrumb">LuminaRemit <span>/</span> <b id="page-title">Remittance Dashboard</b></div>
+        <div class="subbar-meta"><span class="dot"></span> SC6106 · Course Project · Test assets · Transparent escrow</div>
+      </div>
+
+      <div class="notice">
+        <span class="notice-icon" aria-hidden="true">ⓘ</span>
+        <span class="notice-text">Course prototype: dUSD has no monetary value. Exchange rates, identity reviews and bank payouts are simulated.</span>
+        <a href="/deploy.html">Deploy Test Contracts</a>
+        <button id="preview" type="button">View Demo</button>
+      </div>
+
+      <div id="status" class="status hidden" role="status" aria-live="polite"></div>
+
+      <section id="overview" class="page">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">YOUR MONEY, CLEARLY TRACKED</span>
+            <h1>Across borders. Closer together.</h1>
+            <p>Send to family. Pay your partners. Track fees, status and receipts in one place.</p>
+          </div>
+          <span class="date-tag">Wallet signatures · On-chain escrow</span>
+        </div>
+
+        <div class="stats">
+          <article>
+            <span>My Test Balance</span>
+            <strong id="balance">— <small>dUSD</small></strong>
+            <div>Test assets; no fiat redemption</div>
+          </article>
+          <article>
+            <span>Loaded Transfer Volume</span>
+            <strong id="volume">—</strong>
+            <div>Amounts sent in loaded records</div>
+          </article>
+          <article>
+            <span>Pending Transfers</span>
+            <strong id="pending">—</strong>
+            <div>Awaiting claim or dispute resolution</div>
+          </article>
+          <article>
+            <span>Identity &amp; Permissions</span>
+            <strong id="role-label">Guest</strong>
+            <div id="approval">Connect your wallet to view approval status</div>
+          </article>
+        </div>
+
+        <div class="workspace-grid">
+          <article class="panel send-panel">
+            <div class="panel-heading">
+              <h2>Send a Transfer</h2>
+              <span class="pill">Individuals / SMEs</span>
+            </div>
+            <form id="send-form">
+              <label>Transfer Corridor
+                <select id="route">
+                  <option value="SG-PH">Singapore → Philippines · PHP</option>
+                  <option value="SG-IN">Singapore → India · INR</option>
+                  <option value="SG-BD">Singapore → Bangladesh · BDT</option>
+                </select>
+              </label>
+              <div class="amount-box">
+                <label>Transfer Amount <span>Test Dollars</span>
+                  <div class="amount-input">
+                    <input id="amount" type="number" min="1" max="100000" step="0.000001" value="200" required>
+                    <b>dUSD</b>
+                  </div>
+                </label>
+              </div>
+              <label>Recipient Wallet
+                <input id="recipient" placeholder="0x… Approved recipient address" autocomplete="off" required>
+              </label>
+              <div class="form-row">
+                <label>Payment Purpose
+                  <input id="memo" maxlength="200" placeholder="e.g. Family expenses / Supplier payment">
+                </label>
+                <label>Claim Window
+                  <select id="deadline">
+                    <option value="86400">24 hours</option>
+                    <option value="604800">7 days</option>
+                    <option value="2592000">30 days</option>
+                  </select>
+                </label>
+              </div>
+              <button class="button primary wide" type="submit">Review Fees &amp; Send <span>↗</span></button>
+              <small class="helper">Register, get approved, request test tokens and approve the escrow contract first. Payment purposes stay in the database; only a random reference hash is stored on-chain.</small>
+            </form>
+          </article>
+
+          <article class="panel quote-panel">
+            <span class="eyebrow">NO HIDDEN LINE ITEMS</span>
+            <h2>Know the estimate before you send.</h2>
+            <div class="receive">
+              <span>Indicative Destination Amount</span>
+              <strong id="quote-destination">11,243.50</strong>
+              <b id="quote-currency">PHP</b>
+            </div>
+            <div class="quote-lines">
+              <div><span>Demo Exchange Rate</span><b id="quote-rate">1 dUSD ≈ 56.50 PHP</b></div>
+              <div><span>Platform Fee</span><b id="quote-fee">1.00 dUSD · 0.50%</b></div>
+              <div><span>On-chain Claim Amount</span><b id="quote-net">199.00 dUSD</b></div>
+              <div><span>Network Fee</span><b>Estimated before signing · Paid in ETH</b></div>
+            </div>
+            <div class="quote-note">Fiat amounts are indicative. Recipients claim dUSD. This project has no bank, cross-chain bridge or fiat conversion integration.</div>
+            <div class="journey">
+              <span class="step-icon">1</span>
+              <div><b>Sign &amp; Deposit into Escrow</b><small>Funds enter the contract, awaiting a claim</small></div>
+              <span class="step-icon">2</span>
+              <div><b>Recipient Claims the Transfer</b><small>Receipt and fee settlement happen in one transaction</small></div>
+              <span class="step-icon">3</span>
+              <div><b>Check the On-chain Receipt</b><small>Verify the transaction and track its status</small></div>
+            </div>
+          </article>
+        </div>
+
+        <article class="panel recent">
+          <div class="panel-heading">
+            <h2>Recent Transfers</h2>
+            <button class="text-button" data-page="history" type="button">All Transactions →</button>
+          </div>
+          <div id="recent-table"></div>
+        </article>
+
+        <article class="panel recent">
+          <div class="panel-heading">
+            <h2>Transfer Volume by Corridor</h2>
+            <span class="pill">Loaded records · dUSD</span>
+          </div>
+          <div id="corridor-chart" aria-label="Transfer amounts by corridor"></div>
+        </article>
+      </section>
+
+      <section id="history" class="page hidden">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">EVERY TRANSFER HAS A TRAIL</span>
+            <h1>Transactions &amp; Receipts</h1>
+            <p>Verify escrow status, claim a transfer, cancel a payment or raise a dispute.</p>
+          </div>
+          <button class="button light" id="refresh" type="button">Refresh On-chain Status</button>
+        </div>
+        <article class="panel">
+          <div id="history-table"></div>
+          <button class="button light hidden" id="more" type="button">Load Earlier Records</button>
+        </article>
+        <article class="panel recent">
+          <h2>Saved Payment Drafts</h2>
+          <p>If signing is cancelled, you can retry the same draft. Its reference hash prevents duplicate payments.</p>
+          <div id="drafts"></div>
+        </article>
+        <article class="panel recent">
+          <h2>Events in This Session</h2>
+          <p>Contract events from transaction receipts. After refreshing, verify using on-chain state and audit receipts.</p>
+          <pre id="events">Connect a wallet to view transaction events.</pre>
+        </article>
+      </section>
+
+      <section id="batch" class="page hidden">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">ONE BATCH, ONE ATOMIC TRANSACTION</span>
+            <h1>Business Batch Payments</h1>
+            <p>For overseas payroll or supplier payments. Up to 20 transfers per batch; any failure reverts the entire batch.</p>
+          </div>
+          <span class="pill">Customer Role</span>
+        </div>
+        <article class="panel">
+          <form id="batch-form">
+            <label>Payment Corridor
+              <select id="batch-route">
+                <option value="SG-PH">SG → PH</option>
+                <option value="SG-IN">SG → IN</option>
+                <option value="SG-BD">SG → BD</option>
+              </select>
+            </label>
+            <label>One line per payment: recipient address,test-dollar amount,memo
+              <textarea id="batch-data" rows="7" placeholder="0xRecipientAddress,200,Salary&#10;0xRecipientAddress,500,Supplier payment" required></textarea>
+            </label>
+            <p id="batch-summary">Addresses, amounts and total allowance will be checked. Memos are not stored on-chain.</p>
+            <button class="button primary" type="submit">Review &amp; Submit Batch</button>
+          </form>
+        </article>
+      </section>
+
+      <section id="operations" class="page hidden">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">CONTROL &amp; ACCOUNTABILITY</span>
+            <h1>Administration &amp; Audit</h1>
+            <p>Permissions come from the contracts. Customers, auditors, settlement agents and administrators use separate wallets.</p>
+          </div>
+        </div>
+        <div class="operations-grid">
+          <article class="panel">
+            <h2>Customer Setup</h2>
+            <p>Register a new wallet, then ask the administrator to approve its simulated review.</p>
+            <div class="action-list">
+              <button class="button light" data-action="register" type="button">① Register as Customer</button>
+              <button class="button light" data-action="faucet" type="button">② Request 10,000 dUSD</button>
+              <label>Allowance (dUSD)
+                <input id="approve-amount" type="number" value="1000" min="0" max="100000" step="0.000001">
+              </label>
+              <button class="button primary" data-action="approve" type="button">③ Approve Escrow Contract</button>
+              <button class="button light" data-action="revoke" type="button">Revoke Token Allowance</button>
+            </div>
+          </article>
+
+          <article class="panel" id="admin-panel">
+            <h2>Participant Management</h2>
+            <p>Administrator only. Identity reviews are simulated; identity documents are not collected.</p>
+            <label>Participant Wallet
+              <input id="admin-wallet" placeholder="0x…">
+            </label>
+            <label>Role
+              <select id="admin-role">
+                <option value="1">Customer</option>
+                <option value="2">Auditor</option>
+                <option value="3">Settlement Agent</option>
+              </select>
+            </label>
+            <div class="button-row">
+              <button class="button light" data-action="setRole" type="button">Set Role</button>
+              <button class="button primary" data-action="approveUser" type="button">Approve Participant</button>
+              <button class="button light" data-action="rejectUser" type="button">Revoke Approval</button>
+            </div>
+          </article>
+
+          <article class="panel">
+            <h2>Corridors &amp; Fees</h2>
+            <label>Corridor
+              <select id="admin-route">
+                <option>SG-PH</option>
+                <option>SG-IN</option>
+                <option>SG-BD</option>
+              </select>
+            </label>
+            <div class="form-row">
+              <label>Indicative Exchange Rate
+                <input id="admin-rate" value="56.5" type="number" min="0.000001" step="0.000001">
+              </label>
+              <label>Fee Rate (basis points)
+                <input id="admin-bps" value="50" type="number" min="0" max="500">
+              </label>
+            </div>
+            <div class="button-row">
+              <button class="button light" data-action="corridor" type="button">Update &amp; Enable</button>
+              <button class="button light" data-action="disableCorridor" type="button">Disable Corridor</button>
+              <button class="button light" data-action="pause" type="button">Pause New Transfers</button>
+              <button class="button light" data-action="unpause" type="button">Resume New Transfers</button>
+              <button class="button primary" data-action="fees" type="button">Withdraw Earned Fees</button>
+            </div>
+            <small>Pausing affects new transfers only. Customers can still claim, cancel or request an expired refund.</small>
+          </article>
+
+          <article class="panel">
+            <h2>Settlement Agent Attestation</h2>
+            <p>After a claim, an agent can record a simulated payout reference hash. This does not prove a bank payout occurred.</p>
+            <label>Transfer ID
+              <input id="attest-id" type="number" min="1" value="1">
+            </label>
+            <label>Simulated Reference ID
+              <input id="attest-note" maxlength="200" placeholder="e.g. SIMULATED-PAYOUT-001">
+            </label>
+            <button class="button primary" data-action="attest" type="button">Record Reference Hash</button>
+          </article>
+        </div>
+
+        <article class="panel recent">
+          <div class="panel-heading">
+            <h2>Audit Log</h2>
+            <button class="button light" id="load-audit" type="button">Load Audit Log</button>
+          </div>
+          <p>Administrators and auditors can read backend-verified transaction receipts. Signed transactions can also be verified independently in a block explorer.</p>
+          <div id="audit-table"></div>
+        </article>
+      </section>
+
+      <section id="guide" class="page hidden">
+        <div class="heading">
+          <div>
+            <span class="eyebrow">START HERE</span>
+            <h1>Start with a Test Wallet</h1>
+            <p>Five steps to a verifiable transfer demo.</p>
+          </div>
+        </div>
+        <article class="panel prose">
+          <ol>
+            <li>Install MetaMask and switch to the configured network. Use a test wallet with test ETH for network fees.</li>
+            <li>Connect your wallet and sign the login message. On first use, select Register as Customer and obtain administrator approval.</li>
+            <li>Request test dUSD and approve the escrow contract for your planned payment amount.</li>
+            <li>Enter an approved recipient address, review platform and network fees, and sign to create the transfer. The recipient signs in with their wallet to claim it.</li>
+            <li>View status in Transactions &amp; Receipts. Explore cancellation, disputes, administrator decisions and agent attestations.</li>
+          </ol>
+          <h2>Fees &amp; Trust Assumptions</h2>
+          <p>Transfers use dUSD on one test chain. Cross-border refers to payment corridors, with no cross-chain transfers. Administrators maintain indicative rates; deposits and claims use dUSD. There are no real deposits, bank payouts or automated compliance checks. Do not enter real identity information.</p>
+          <p>Only the administrator can resolve disputed funds. Senders can cancel pending transfers or obtain a refund after expiry. Claimed transfers cannot be reversed. On-chain data is public, and wallets and hashes may be linked. Payment memos stay in the database; customers can read only their own drafts.</p>
+          <h2>Demo &amp; On-chain Setup</h2>
+          <p>View Demo displays built-in sample data without connecting a wallet or sending transactions. An on-chain demo requires deployed contracts; the network label reflects the configuration. Render serves the website and API, Postgres stores business data, and the blockchain stores fund states.</p>
+          <pre id="deployment-info">Deployment information has not loaded yet.</pre>
+        </article>
+      </section>
+
+      <footer>
+        <span>LuminaRemit / Built for people across borders</span>
+        <span>SC6106 · Wallet signatures · Contract escrow · Public receipts</span>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="tx-dialog">
+    <h2>Confirm On-chain Action</h2>
+    <p id="tx-description"></p>
+    <div id="tx-estimate" class="estimate"></div>
+    <p class="helper">Confirm the actual fee in your wallet. Use test ETH and dUSD.</p>
+    <div class="button-row">
+      <button class="button light" id="tx-cancel" type="button">Cancel</button>
+      <button class="button primary" id="tx-confirm" type="button">Continue to Wallet</button>
+    </div>
+  </dialog>
+</body>
+</html>

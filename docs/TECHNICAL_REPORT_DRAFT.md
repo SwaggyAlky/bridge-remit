@@ -1,14 +1,14 @@
-# BridgeRemit Technical Report Draft
+# LuminaRemit Technical Report Draft
 
 Status: Flask backend migrated; local integration tested; Sepolia deployments verified; public multi-wallet remittance and stakeholder evidence pending.
 
 
-## 1 BridgeRemit technical report
+## 1 LuminaRemit technical report
 
 
 ### Project scope
 
-BridgeRemit is a coursework DApp for migrant-worker family remittances and SME payroll or supplier payments. It combines a responsive English-language interface, wallet signatures, four interacting Solidity contracts, a Python Flask REST API, and persistent storage. Render is the intended host for the web application and Postgres database; the financial state belongs to a separately deployed Ethereum test network.
+LuminaRemit is a coursework DApp for migrant-worker family remittances and SME payroll or supplier payments. It combines a responsive English-language interface, wallet signatures, four interacting Solidity contracts, a Python Flask REST API, and persistent storage. Render is the intended host for the web application and Postgres database; the financial state belongs to a separately deployed Ethereum test network.
 
 
 ### Current result
@@ -54,7 +54,7 @@ Recruit consenting participants from both target groups or run clearly labelled 
 
 ### Functional scope
 
-The course requires at least three roles, MetaMask signing, at least three interacting contracts and ten blockchain transaction types. BridgeRemit has customer, auditor, settlement-agent and administrator roles. Its Registry, DemoUSD, CorridorBook and Escrow interact through immutable addresses. Eighteen public methods change chain state; sixteen method categories have direct interface controls, while transferFrom is used by escrow and token transfer remains directly callable.
+The course requires at least three roles, MetaMask signing, at least three interacting contracts and ten blockchain transaction types. LuminaRemit has customer, auditor, settlement-agent and administrator roles. Its Registry, DemoUSD, CorridorBook and Escrow interact through immutable addresses. Eighteen public methods change chain state; sixteen method categories have direct interface controls, while transferFrom is used by escrow and token transfer remains directly callable.
 
 
 ### Business functions
@@ -286,4 +286,4 @@ Record the public URL, deployed contracts and deployment transactions. Execute s
 
 ### References
 
-World Bank, Remittance Prices Worldwide Q3 2025: https://remittanceprices.worldbank.org/sites/default/files/2026-04/RPW_main_report_and_annex_Q325.pdf . Render, native runtimes: https://render.com/docs/native-runtimes . Render, Blueprint specification: https://render.com/docs/blueprint-spec . Render, free-plan restrictions: https://render.com/docs/free . Ethereum, development networks: https://ethereum.org/developers/docs/networks/ . Course source: SC6113 Group Project.docx supplied by the user. Implementation evidence: contracts/BridgeRemit.sol, tests/*.test.mjs and the local test output dated 5 October 2026.
+World Bank, Remittance Prices Worldwide Q3 2025: https://remittanceprices.worldbank.org/sites/default/files/2026-04/RPW_main_report_and_annex_Q325.pdf . Render, native runtimes: https://render.com/docs/native-runtimes . Render, Blueprint specification: https://render.com/docs/blueprint-spec . Render, free-plan restrictions: https://render.com/docs/free . Ethereum, development networks: https://ethereum.org/developers/docs/networks/ . Course source: SC6106 Group Project.docx supplied by the user. Implementation evidence: contracts/LuminaRemit.sol, tests/*.test.mjs and the local test output dated 5 October 2026.
